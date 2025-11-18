@@ -1,0 +1,41 @@
+<h2 class="text-secondary mb-4 shadow">Szoftveres Verziókezelés</h2>
+
+<table class = 'table table-striped'>
+    <thead>
+        <tr>
+            <th>Verzió</th>
+            <th>Dátum</th>
+            <th>Csapat</th>
+            <th>Hibák</th>
+            <th>Új funkciók</th>
+            <th>Figyelmeztetés</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for( ver of verkez; track ver.verzio) {
+        <tr>
+            <td>{{ver.verzio}}</td>
+            <td>{{ver.datum}}</td>
+            <td>{{ver.csapat}}</td>
+            <td>{{ver.hibak}}</td>
+            <td>{{ver.ujFunkciok}}</td>
+            <td>
+                @if(ver.hibak > ver.ujFunkciok){
+                    <span class ="warning-icon">⚠️</span>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+   
+    <tfoot>
+        <tr>
+            <td>Összes hiba:</td>
+            <td></td>
+            <td></td>
+            <td>{{osszesHiba}}</td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
